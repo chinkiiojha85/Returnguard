@@ -242,4 +242,248 @@ document.getElementById('inspectionForm').addEventListener('submit',async functi
 renderRecords();
 </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReturnGuard | Seller Protection Platform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#102b46;--teal:#20b9aa;--ink:#172b4d;--muted:#718096;--line:#e4ebf2}
+body{font-family:Arial,sans-serif;background:#f5f8fc;color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold}.logo span{color:#39d6c0}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#102b46,#176b78);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,46px);max-width:680px;line-height:1.15;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.8;max-width:620px;color:#e0f2f1;margin-bottom:25px}
+.btn{display:inline-block;background:#39d6c0;color:#102b46;padding:12px 19px;border:0;border-radius:7px;font-weight:bold;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#e8f2f7;color:#173653}.btn.danger{background:#fff0f0;color:#a12626}
+.section{padding:55px 8%}.section h2{font-size:28px;margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:25px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card,.stats,.form-card,.record{background:#fff;padding:22px;border-radius:12px;border:1px solid var(--line);box-shadow:0 4px 18px #102b460c}
+.card h3{margin:10px 0;color:#173653}.card p{color:var(--muted);font-size:14px}
+.icon{font-size:28px}.stats strong{font-size:30px;color:#147d78;display:block;margin-top:8px}
+.form-card{max-width:720px}
+label{display:block;font-weight:bold;font-size:14px;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8e1eb;border-radius:7px;font-size:15px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.help{font-size:12px;color:var(--muted);margin-top:7px}
+.message{margin-top:14px;font-size:14px;font-weight:bold}
+.record{margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:16px;align-items:start}
+.record h3{margin-bottom:6px}.record p{font-size:14px;color:#52657a;margin:4px 0;overflow-wrap:anywhere}
+.record img{width:100%;max-height:145px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{font-size:12px;padding:8px 11px}
+.empty{padding:20px;background:#fff;border:1px dashed #cbd7e3;border-radius:10px;color:var(--muted)}
+footer{background:var(--navy);color:#d7e5ef;text-align:center;padding:26px}
+.small{font-size:12px;color:#d7e5ef;margin-top:8px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center;gap:12px}.hero{padding:55px 7%}.section{padding:42px 6%}.record{grid-template-columns:1fr}.record img{max-width:180px}}
+@media print{header,.hero,#features,#about,#inspection,.no-print,footer{display:none!important}body{background:#fff}.section{padding:10px}.record{box-shadow:none;break-inside:avoid}.record img{max-width:120px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Return<span>Guard</span></div>
+  <nav>
+    <a href="#home">Home</a><a href="#features">Features</a><a href="#dashboard">Dashboard</a><a href="#inspection">Inspection</a><a href="#saved">Saved Records</a>
+  </nav>
+</header>
+<section class="hero" id="home">
+  <h1>Protect Your Business. Stay Ahead of Return Fraud.</h1>
+  <p>A smarter way for online clothing sellers to document product condition, inspect returns and organize evidence.</p>
+  <a href="#inspection" class="btn">Start Inspection →</a>
+</section>
+<section class="section" id="features">
+  <h2>Everything You Need to Protect Your Orders</h2>
+  <p class="subtitle">Simple tools to help clothing sellers manage returns with confidence.</p>
+  <div class="cards">
+    <div class="card"><div class="icon">📦</div><h3>Order Tracking</h3><p>Maintain order and product inspection records in one place.</p></div>
+    <div class="card"><div class="icon">📸</div><h3>Photo Evidence</h3><p>Save returned-product photos in this browser for your demo records.</p></div>
+    <div class="card"><div class="icon">🔍</div><h3>Return Inspection</h3><p>Record stains, damage, missing tags and signs of use.</p></div>
+    <div class="card"><div class="icon">📄</div><h3>Evidence Reports</h3><p>Review and print inspection records with available photos.</p></div>
+  </div>
+</section>
+<section class="section" id="dashboard">
+  <h2>Seller Dashboard</h2><p class="subtitle">Your inspection activity at a glance.</p>
+  <div class="cards">
+    <div class="stats">Total Inspections<strong id="totalCount">0</strong></div>
+    <div class="stats">Damaged Products<strong id="damagedCount">0</strong></div>
+    <div class="stats">Other Conditions<strong id="otherCount">0</strong></div>
+  </div>
+</section>
+<section class="section" id="inspection">
+  <h2>Start a Return Inspection</h2>
+  <p class="subtitle">Enter the order details and document the product condition.</p>
+  <div class="form-card">
+    <form id="inspectionForm">
+      <label for="orderId">Order ID</label><input id="orderId" type="text" placeholder="Example: RG1001" required>
+      <label for="productName">Product Name</label><input id="productName" type="text" placeholder="Enter product name" required>
+      <label for="condition">Product Condition</label>
+      <select id="condition" required><option value="">Select condition</option><option>Good Condition</option><option>Damaged</option><option>Stained</option><option>Missing Tag</option><option>Signs of Use</option><option>Wrong Product</option><option>Other</option></select>
+      <label for="productPhoto">Upload Returned Product Photo</label>
+      <input id="productPhoto" type="file" accept="image/*">
+      <p class="help">Choose a clear photo. Images are stored in this browser on this device, not uploaded to an online server.</p>
+      <div id="photoPreview" class="help"></div>
+      <label for="notes">Inspection Notes</label><textarea id="notes" placeholder="Describe what you observed..."></textarea>
+      <br><br><button type="submit" class="btn" id="saveButton">Save Inspection</button>
+      <p id="formMessage" class="message" role="status"></p>
+    </form>
+    <p class="help">Demo version: records and photos are stored locally in this browser. Clearing browser data may remove them. This is not yet a secure multi-seller service.</p>
+  </div>
+</section>
+<section class="section" id="saved">
+  <h2>Saved Inspections</h2><p class="subtitle">Review your previously saved inspection records.</p>
+  <div class="no-print"><button class="btn" onclick="window.print()">Print / Save PDF Report</button></div>
+  <div id="inspectionList" style="margin-top:18px"></div>
+</section>
+<section class="section" id="about">
+  <h2>Built for Online Clothing Sellers</h2>
+  <p class="subtitle">ReturnGuard helps sellers document returned product conditions and organize inspection records. It supports better record keeping, but does not independently prove fraud or guarantee marketplace dispute outcomes.</p>
+</section>
+<footer><div class="logo">Return<span>Guard</span></div><p style="margin-top:10px">Seller Protection & Return Inspection Platform</p><p class="small">© 2026 ReturnGuard. Demo version.</p></footer>
+<script>
+const RECORDS_KEY = 'returnGuardRecords';
+const DB_NAME = 'ReturnGuardPhotoDB';
+const STORE_NAME = 'photos';
+
+function getRecords(){
+  try { return JSON.parse(localStorage.getItem(RECORDS_KEY) || '[]'); }
+  catch(error){ return []; }
+}
+function saveRecords(records){ localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); }
+
+function openPhotoDB(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+async function savePhoto(photoId,file){
+  const db = await openPhotoDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE_NAME,'readwrite');
+    tx.objectStore(STORE_NAME).put(file,photoId);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+async function getPhoto(photoId){
+  if(!photoId) return null;
+  const db = await openPhotoDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE_NAME,'readonly');
+    const request = tx.objectStore(STORE_NAME).get(photoId);
+    request.onsuccess = () => { const result=request.result || null; db.close(); resolve(result); };
+    request.onerror = () => { db.close(); reject(request.error); };
+  });
+}
+async function deletePhoto(photoId){
+  if(!photoId) return;
+  const db = await openPhotoDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE_NAME,'readwrite');
+    tx.objectStore(STORE_NAME).delete(photoId);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function ensureRecordIds(){
+  const records=getRecords();
+  let changed=false;
+  records.forEach((record,index)=>{
+    if(!record.recordId){ record.recordId='legacy-'+Date.now()+'-'+index; changed=true; }
+  });
+  if(changed) saveRecords(records);
+  return records;
+}
+async function renderRecords(){
+  const records=ensureRecordIds();
+  document.getElementById('totalCount').textContent=records.length;
+  document.getElementById('damagedCount').textContent=records.filter(r=>r.condition==='Damaged').length;
+  document.getElementById('otherCount').textContent=records.filter(r=>r.condition!=='Damaged' && r.condition!=='Good Condition').length;
+  const list=document.getElementById('inspectionList');
+  if(!records.length){ list.innerHTML='<div class="empty">No inspections saved yet. Start your first inspection above.</div>'; return; }
+  list.innerHTML='';
+  for(const record of records){
+    const item=document.createElement('article');
+    item.className='record';
+    const photo=record.photoId ? await getPhoto(record.photoId).catch(()=>null) : null;
+    const imageHTML=photo ? '<img alt="Returned product photo" src="'+URL.createObjectURL(photo)+'">' : '';
+    item.innerHTML='<div><h3>Order ID: '+escapeHTML(record.orderId)+'</h3>'+
+      '<p><b>Product:</b> '+escapeHTML(record.productName)+'</p>'+
+      '<p><b>Condition:</b> '+escapeHTML(record.condition)+'</p>'+
+      '<p><b>Notes:</b> '+escapeHTML(record.notes || '—')+'</p>'+
+      '<p><b>Photo:</b> '+(photo?'Photo saved':escapeHTML(record.photoName || 'Not uploaded / old filename only'))+'</p>'+
+      '<p><b>Saved:</b> '+escapeHTML(record.savedAt || '—')+'</p>'+
+      '<div class="actions no-print"><button class="btn danger" data-delete="'+escapeHTML(record.recordId)+'">Delete record</button></div></div>'+
+      '<div>'+imageHTML+'</div>';
+    list.appendChild(item);
+  }
+  list.querySelectorAll('[data-delete]').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      const id=button.getAttribute('data-delete');
+      if(!confirm('Delete this inspection record? This cannot be undone.')) return;
+      const current=getRecords();
+      const target=current.find(r=>r.recordId===id);
+      if(target && target.photoId) await deletePhoto(target.photoId).catch(()=>{});
+      saveRecords(current.filter(r=>r.recordId!==id));
+      renderRecords();
+    });
+  });
+}
+document.getElementById('productPhoto').addEventListener('change',function(){
+  const preview=document.getElementById('photoPreview');
+  const file=this.files[0];
+  if(!file){ preview.textContent=''; return; }
+  if(!file.type.startsWith('image/')){ preview.textContent='Please choose an image file.'; this.value=''; return; }
+  preview.textContent='Selected: '+file.name;
+});
+document.getElementById('inspectionForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  const button=document.getElementById('saveButton');
+  const message=document.getElementById('formMessage');
+  button.disabled=true; button.textContent='Saving...'; message.textContent='';
+  try{
+    const photoFile=document.getElementById('productPhoto').files[0] || null;
+    const recordId='RG-'+Date.now();
+    const record={
+      recordId,
+      orderId:document.getElementById('orderId').value.trim(),
+      productName:document.getElementById('productName').value.trim(),
+      condition:document.getElementById('condition').value,
+      notes:document.getElementById('notes').value.trim(),
+      photoName:photoFile ? photoFile.name : '',
+      photoId:photoFile ? recordId : '',
+      savedAt:new Date().toLocaleString()
+    };
+    if(photoFile) await savePhoto(recordId,photoFile);
+    const records=getRecords();
+    records.unshift(record);
+    saveRecords(records);
+    this.reset();
+    document.getElementById('photoPreview').textContent='';
+    message.style.color='#147d78';
+    message.textContent='Inspection saved successfully!';
+    await renderRecords();
+  }catch(error){
+    message.style.color='#a12626';
+    message.textContent='Save nahi ho paya. Browser storage space check karein aur dobara try karein.';
+  }finally{
+    button.disabled=false; button.textContent='Save Inspection';
+  }
+});
+renderRecords();
+</script>
+</body>
 </html>
